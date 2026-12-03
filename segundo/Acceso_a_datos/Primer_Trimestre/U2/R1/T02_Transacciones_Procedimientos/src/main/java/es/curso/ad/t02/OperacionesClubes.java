@@ -8,8 +8,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 
-import es.curso.ad.t01.Conexion;
-
 public class OperacionesClubes {
     public void transferir(int origenId, int destinoId,
             BigDecimal importe) throws SQLException {
@@ -19,6 +17,7 @@ public class OperacionesClubes {
         }
 
         try (Connection conexion = Conexion.abrir()) {
+            
             conexion.setAutoCommit(false);
             try {
                 String descuento = "UPDATE club SET presupuesto = presupuesto - ? " +
@@ -94,7 +93,7 @@ public class OperacionesClubes {
                 int destinoId;
                 BigDecimal importe;
                 // for update bloquea la fila
-                String leer = "SELECT club_origen_id, club_destino_id, importe FROM movimiento WHERE id = ? FOR UPDATE";
+                String leer = "SELECT club_origen_id, club_destino_id, importe FROM movimiento WHERE id = ?";
                 try (PreparedStatement sentencia = conexion.prepareStatement(leer)) {
                     // asigna el valor del primer ? en la solicitud sql a idMovimiento
                     sentencia.setLong(1, idMovimiento);
@@ -107,16 +106,22 @@ public class OperacionesClubes {
                         importe = filas.getBigDecimal(3);
                     }
                 }
-                // invertir, el destino devuelve el importe y el origen lo recupera
-                descontar(conexion, destinoId, importe,
-                        "Saldo insuficiente en el club destino para revertir el movimiento");
-                abonar(conexion, origenId, importe, "El club origen ya no existe");
+               try(PreparedStatement sentencia = conexion.prepareStatement("UPDATE club SET presupuesto = presupuesto - ? WHERE id = ? AND presupuesto >= ?")){
+                sentencia.setBigDecimal(1, importe);
+                sentencia.setInt(2, destinoId);
+                sentencia.setBigDecimal(3, importe);
+                sentencia.executeUpdate();
+               }
+
+               try(PreparedStatement sentencia = conexion.prepareStatement("UPDATE club SET presupuesto = presupuesto + ? WHERE id = ?")){
+                sentencia.setBigDecimal(1, importe);
+                sentencia.setInt(2, origenId);
+                sentencia.executeUpdate();
+               }
 
                 try (PreparedStatement sentencia = conexion.prepareStatement("DELETE FROM movimiento WHERE id = ?")) {
                     sentencia.setLong(1, idMovimiento);
-                    if (sentencia.executeUpdate() != 1) {
-                        throw new SQLException("No se pudo borrar el movimiento " + idMovimiento);
-                    }
+                    sentencia.executeUpdate();
                 }
                 conexion.commit();
             } catch (SQLException | RuntimeException e) {
@@ -125,33 +130,12 @@ public class OperacionesClubes {
             }
         }
     }
-
-    private static void descontar(Connection conexion, int clubId, BigDecimal importe,
-            String mensaje) throws SQLException {
-        String sql = "UPDATE club SET presupuesto = presupuesto - ? " +
-                "WHERE id = ? AND presupuesto >= ?";
-        try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setBigDecimal(1, importe);
-            sentencia.setInt(2, clubId);
-            sentencia.setBigDecimal(3, importe);
-            if (sentencia.executeUpdate() != 1) {
-                throw new SQLException(mensaje);
-            }
+    public void ficharJugador(int jugadorId, BigDecimal coste) throws SQLException{
+        try(Connection conexion = Conexion.abrir()){
+            conexion.setAutoCommit(false);
+            
         }
     }
-
-    private static void abonar(Connection conexion, int clubId, BigDecimal importe,
-            String mensaje) throws SQLException {
-        String sql = "UPDATE club SET presupuesto = presupuesto + ? WHERE id = ?";
-        try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setBigDecimal(1, importe);
-            sentencia.setInt(2, clubId);
-            if (sentencia.executeUpdate() != 1) {
-                throw new SQLException(mensaje);
-            }
-        }
-    }
-
     private static void rollback(Connection conexion, Exception causa) {
         try {
             conexion.rollback();
