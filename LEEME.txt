@@ -1,0 +1,26 @@
+PT2 · Acceso a Datos · El poblado navideño de GanArte
+Requisitos: Java 17 o superior, Maven y Docker Compose.
+Desde la carpeta raíz:
+  docker compose up -d --wait
+
+Ejercicio 1: completa la dependencia de consumidor/pom.xml consultando componente/pom.xml.
+Completa los métodos en orden y activa sus bloques en consumidor/Main.java.
+  bash ejecutar.sh
+
+Ejercicio 2: completa cada método en el orden A1, A2, A3, A4, B1, B2, C1, C2, C3 y D.
+Activa solo su llamada en jdbc/Main.java y comenta las anteriores.
+  mvn -f jdbc/pom.xml clean compile exec:java
+También puedes ejecutar los Main desde el IDE (reinstala el componente tras cambiarlo).
+A2: anota el ID generado y úsalo en idPrueba para A3 y A4. No repitas el alta sin borrar el taller.
+C1: realiza la inscripción una sola vez. C2 usa el estado dejado por C1, no reinicies entre ambos.
+D: después de crear el procedimiento SQL, cárgalo antes de activar su prueba:
+  docker compose exec -T db mysql --default-character-set=utf8mb4 -ualumno -pnavidad poblado < sql/02_procedimiento.sql
+El archivo ya contiene DROP PROCEDURE IF EXISTS recaudacion_taller;
+Para corregir el procedimiento, repite el comando sin reiniciar Docker.
+
+Para reiniciar TODOS los datos de este examen (solo si necesitas repetir las pruebas desde cero):
+  docker compose down -v
+  docker compose up -d --wait
+  (volver a cargar el procedimiento cuando corresponda)
+ATENCIÓN: down -v elimina el volumen y todos los datos de esta prueba.
+Puerto MySQL: 3307. Usuario: alumno. Contraseña: navidad.
