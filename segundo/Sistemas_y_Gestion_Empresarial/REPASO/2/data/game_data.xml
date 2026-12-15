@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="game_gta_v" model="respawn.game">
+        <field name="name">GTA V</field>
+        <field name="price">29.99</field>
+        <field name="stock">10</field>
+    </record>
+    <record id="game_mario_kart" model="respawn.game">
+        <field name="name">Mario Kart 8 Deluxe</field>
+        <field name="price">49.99</field>
+        <field name="stock">8</field>
+    </record>
+    <record id="game_red_dead" model="respawn.game">
+        <field name="name">Red Dead Redemption 2</field>
+        <field name="price">39.99</field>
+        <field name="stock">6</field>
+    </record>
+</odoo>

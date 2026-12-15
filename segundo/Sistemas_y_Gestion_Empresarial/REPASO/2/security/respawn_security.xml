@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="group_respawn_user" model="res.groups">
+        <field name="name">Empleado Respawn Games</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_respawn_manager" model="res.groups">
+        <field name="name">Responsable Respawn Games</field>
+        <field name="implied_ids" eval="[(4, ref('respawn_games.group_respawn_user'))]"/>
+    </record>
+
+    <!-- El administrador podrá probar la aplicación sin modo superusuario. -->
+    <record id="base.user_admin" model="res.users">
+        <field name="groups_id" eval="[(4, ref('respawn_games.group_respawn_manager'))]"/>
+    </record>
+
+    <record id="rule_respawn_reservation_user" model="ir.rule">
+        <field name="name">Reservas: empleado ve solo las suyas</field>
+        <field name="model_id" ref="model_respawn_reservation"/>
+        <field name="groups" eval="[(4, ref('respawn_games.group_respawn_user'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_respawn_reservation_manager" model="ir.rule">
+        <field name="name">Reservas: responsable ve todas</field>
+        <field name="model_id" ref="model_respawn_reservation"/>
+        <field name="groups" eval="[(4, ref('respawn_games.group_respawn_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

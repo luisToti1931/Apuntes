@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_respawn_game_list" model="ir.ui.view">
+        <field name="name">respawn.game.list</field>
+        <field name="model">respawn.game</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="stock"/>
+                <field name="stock_value"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_respawn_game_form" model="ir.ui.view">
+        <field name="name">respawn.game.form</field>
+        <field name="model">respawn.game</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nombre del videojuego"/></h1>
+                    </div>
+                    <group string="Información comercial">
+                        <field name="price"/>
+                        <field name="stock"/>
+                        <field name="stock_value" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_respawn_games" model="ir.actions.act_window">
+        <field name="name">Videojuegos</field>
+        <field name="res_model">respawn.game</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_respawn_game_list"/>
+    </record>
+</odoo>

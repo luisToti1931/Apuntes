@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_respawn_root" name="Respawn Games"
+              groups="respawn_games.group_respawn_user" sequence="30"/>
+    <menuitem id="menu_respawn_catalog" name="Catálogo"
+              parent="menu_respawn_root" sequence="10"/>
+
+    <menuitem id="menu_respawn_games" name="Videojuegos"
+              parent="menu_respawn_catalog" action="action_respawn_games" sequence="10"/>
+    <menuitem id="menu_respawn_reservations" name="Reservas"
+              parent="menu_respawn_root" action="action_respawn_reservations" sequence="20"/>
+</odoo>

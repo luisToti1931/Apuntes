@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_respawn_game_user,respawn.game user,model_respawn_game,respawn_games.group_respawn_user,1,1,0,0
+access_respawn_reservation_user,respawn.reservation user,model_respawn_reservation,respawn_games.group_respawn_user,1,1,1,0
+access_respawn_game_manager,respawn.game manager,model_respawn_game,respawn_games.group_respawn_manager,1,1,1,1
+access_respawn_reservation_manager,respawn.reservation manager,model_respawn_reservation,respawn_games.group_respawn_manager,1,1,1,1

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_res_partner_form_respawn" model="ir.ui.view">
+        <field name="name">res.partner.form.respawn</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Respawn Games" name="respawn_games"
+                      groups="respawn_games.group_respawn_user">
+                    <field name="game_reservation_ids" readonly="1">
+                        <list>
+                            <field name="game_id"/>
+                            <field name="unit_price"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
