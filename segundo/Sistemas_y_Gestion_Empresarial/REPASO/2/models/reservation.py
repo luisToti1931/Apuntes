@@ -37,7 +37,7 @@ class RespawnReservation(models.Model):
             game = reservation.game_id
             if game.stock <= 0:
                 raise ValidationError(
-                    "No hay existencias de %s para entregar la reserva %s."
+                    "No hay existencias de para entregar la reserva"
                     % (game.name, reservation.name)
                 )
             game.stock -= 1
