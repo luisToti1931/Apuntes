@@ -22,7 +22,9 @@ class RespawnReservation(models.Model):
     @api.onchange("game_id")
     def _onchange_game_id(self):
         for reservation in self:
-            reservation.unit_price = reservation.game_id.price if reservation.game_id else 0.0
+            reservation.unit_price = (
+                reservation.game_id.price if reservation.game_id else 0.0
+            )
 
     @api.constrains("unit_price")
     def _check_unit_price(self):
@@ -32,12 +34,11 @@ class RespawnReservation(models.Model):
 
     def action_deliver(self):
         for reservation in self:
-            if reservation.state == "delivered":
-                continue
-            game = reservation.game_id
+            if reservation.state == "pending":
+                game = reservation.game_id
             if game.stock <= 0:
                 raise ValidationError(
-                    "No hay existencias de para entregar la reserva"
+                    "No hay existencias para entregar la reserva ."
                     % (game.name, reservation.name)
                 )
             game.stock -= 1
