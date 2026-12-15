@@ -15,7 +15,7 @@
     </record>
 
     <record id="rule_respawn_reservation_user" model="ir.rule">
-        <field name="name">Reservas: empleado ve solo las suyas</field>
+        <field name="name">Reservas empleado</field>
         <field name="model_id" ref="model_respawn_reservation"/>
         <field name="groups" eval="[(4, ref('respawn_games.group_respawn_user'))]"/>
         <field name="domain_force">[('create_uid', '=', user.id)]</field>
@@ -26,7 +26,7 @@
     </record>
 
     <record id="rule_respawn_reservation_manager" model="ir.rule">
-        <field name="name">Reservas: responsable ve todas</field>
+        <field name="name">Reservas responsable</field>
         <field name="model_id" ref="model_respawn_reservation"/>
         <field name="groups" eval="[(4, ref('respawn_games.group_respawn_manager'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>

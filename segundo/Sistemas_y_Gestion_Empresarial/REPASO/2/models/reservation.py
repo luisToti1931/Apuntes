@@ -4,42 +4,31 @@ from odoo.exceptions import ValidationError
 
 class RespawnReservation(models.Model):
     _name = "respawn.reservation"
-    _description = "Reserva de videojuego"
+    _description = "Reserva"
 
     name = fields.Char(string="Referencia", required=True)
     partner_id = fields.Many2one("res.partner", string="Cliente", required=True)
-    game_id = fields.Many2one(
-        "respawn.game", string="Videojuego", required=True, ondelete="restrict"
-    )
+    game_id = fields.Many2one("respawn.game", string="Videojuego", required=True, ondelete="restrict")
     unit_price = fields.Float(string="Precio")
     state = fields.Selection(
         [("pending", "Pendiente"), ("delivered", "Entregada")],
-        string="Estado",
-        default="pending",
-        required=True,
+        string="Estado", default="pending", required=True,
     )
 
     @api.onchange("game_id")
     def _onchange_game_id(self):
-        for reservation in self:
-            reservation.unit_price = (
-                reservation.game_id.price if reservation.game_id else 0.0
-            )
+        self.unit_price = self.game_id.price
 
     @api.constrains("unit_price")
     def _check_unit_price(self):
         for reservation in self:
             if reservation.unit_price < 0:
-                raise ValidationError("El precio de la reserva no puede ser negativo.")
+                raise ValidationError("El precio no puede ser negativo")
 
     def action_deliver(self):
         for reservation in self:
             if reservation.state == "pending":
-                game = reservation.game_id
-            if game.stock <= 0:
-                raise ValidationError(
-                    "No hay existencias para entregar la reserva ."
-                    % (game.name, reservation.name)
-                )
-            game.stock -= 1
-            reservation.state = "delivered"
+                if reservation.game_id.stock <= 0:
+                    raise ValidationError("No quedan existencias de " + reservation.game_id.name)
+                reservation.game_id.stock -= 1
+                reservation.state = "delivered"
