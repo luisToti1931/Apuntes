@@ -20,13 +20,12 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_deliver" string="Entregar" type="object"
-                            class="btn-primary" invisible="state != 'pending'"/>
+                    <button name="action_deliver" string="Entregar" type="object" invisible="state != 'pending'"/>
                     <field name="state" widget="statusbar" readonly="1"/>
                 </header>
                 <sheet>
                     <group>
-                        <field name="name" readonly="state == 'delivered'"/>
+                        <field name="name"/>
                         <field name="partner_id" readonly="state == 'delivered'"/>
                         <field name="game_id" readonly="state == 'delivered'"/>
                         <field name="unit_price" readonly="state == 'delivered'"/>

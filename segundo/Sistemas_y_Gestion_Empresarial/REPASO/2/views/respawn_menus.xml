@@ -6,7 +6,7 @@
               parent="menu_respawn_root" sequence="10"/>
 
     <menuitem id="menu_respawn_games" name="Videojuegos"
-              parent="menu_respawn_catalog" action="action_respawn_games" sequence="10"/>
+              parent="menu_respawn_catalog" action="action_respawn_games"/>
     <menuitem id="menu_respawn_reservations" name="Reservas"
-              parent="menu_respawn_root" action="action_respawn_reservations" sequence="20"/>
+              parent="menu_respawn_root" action="action_respawn_reservations"/>
 </odoo>

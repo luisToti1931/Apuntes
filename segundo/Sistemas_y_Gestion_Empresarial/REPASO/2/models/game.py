@@ -14,9 +14,6 @@ class RespawnGame(models.Model):
         compute="_compute_stock_value",
         store=True,
     )
-    reservation_ids = fields.One2many(
-        "respawn.reservation", "game_id", string="Reservas"
-    )
 
     @api.depends("price", "stock")
     def _compute_stock_value(self):
@@ -30,13 +27,3 @@ class RespawnGame(models.Model):
                 raise ValidationError("El precio no puede ser negativo.")
             if game.stock < 0:
                 raise ValidationError("Las existencias no pueden ser negativas.")
-
-    @api.ondelete(at_uninstall=False)
-    def _unlink_except_reservations(self):
-        reservations = self.env["respawn.reservation"].sudo().search_count(
-            [("game_id", "in", self.ids)]
-        )
-        if reservations:
-            raise ValidationError(
-                "No se puede eliminar un videojuego que tiene reservas asociadas."
-            )

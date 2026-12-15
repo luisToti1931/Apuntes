@@ -42,4 +42,3 @@ class RespawnReservation(models.Model):
                 )
             game.stock -= 1
             reservation.state = "delivered"
-        return True
